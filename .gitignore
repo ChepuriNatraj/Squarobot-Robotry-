@@ -1,0 +1,71 @@
+# ROS 2 Build Artifacts
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Compiled files
+*.o
+*.a
+*.so
+*.dylib
+
+# ROS specific
+*.bag
+*.bag.active
+devel/
+.catkin_workspace
+
+# Map files (uncomment if you want to ignore generated maps)
+# *.pgm
+# *.yaml
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Archive folder (optional - uncomment if you don't want to track archives)
+# archive/
+
+# Test and coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Documentation build
+docs/_build/
+docs/.doctrees/
+
+# Environment
+.env
+.venv
+env/
+venv/
+ENV/
+
+# OS
+Thumbs.db
