@@ -72,6 +72,9 @@ docs/
 
 **For developers and advanced users:**
 
+- **[Frames and Transforms Guide](technical/FRAMES_AND_TRANSFORMS_GUIDE.md)** ⭐  
+  Complete guide to TF frames, odom, map, and communication flow
+
 - **[System Architecture](technical/SYSTEM_ARCHITECTURE.md)**  
   System design, components, and TF tree
 

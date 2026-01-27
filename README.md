@@ -34,7 +34,40 @@ source install/setup.bash
 
 ## 📍 Usage Options
 
-### **Option 1: Navigation with Pre-Saved Map** ⭐ (Recommended)
+### **Quick Start: Simulation with Visualization** 🚀
+
+**Use this when:** You want to see the robot immediately with RViz
+
+**Steps:**
+
+1. **Launch simulation with RViz:**
+   ```bash
+   cd ~/Final
+   source install/setup.bash
+   ros2 launch squarobot_gazebo simulation_with_rviz.launch.py
+   ```
+
+2. **Control the robot** (in another terminal):
+   ```bash
+   ros2 run teleop_twist_keyboard teleop_twist_keyboard
+   ```
+
+3. **What you'll see:**
+   - ✅ Gazebo simulation window
+   - ✅ RViz with robot model
+   - ✅ Real-time lidar visualization
+   - ✅ TF frames (odom → base_link → sensors)
+
+**Controls:**
+- `i` = Forward
+- `,` = Backward  
+- `j` = Turn Left
+- `l` = Turn Right
+- `k` = Stop
+
+---
+
+### **Option 1: Navigation with Pre-Saved Map** ⭐ (Recommended for Production)
 
 **Use this when:** You already have a map and want autonomous navigation
 
@@ -144,6 +177,47 @@ source install/setup.bash
 
 ---
 
+## 🔧 Understanding Robot Frames
+
+### What are Frames?
+
+Frames (coordinate systems) tell the robot where everything is in 3D space. Think of them like GPS coordinates but for the robot.
+
+### Frame Hierarchy:
+
+**Basic Simulation (testing, teleoperation):**
+```
+odom (tracks where robot has moved)
+ └─ base_link (robot body)
+     ├─ wheels (drive the robot)
+     └─ lidar (sees obstacles)
+```
+
+**With Navigation/SLAM (autonomous):**
+```
+map (the global map - like Google Maps)
+ └─ odom (where robot thinks it is)
+     └─ base_link (actual robot)
+         └─ sensors
+```
+
+### Why Multiple Frames?
+
+| Frame | Purpose | Analogy |
+|-------|---------|---------|
+| **map** | Global reference, never moves | Street address |
+| **odom** | Tracks movement (drifts over time) | Counting steps |
+| **base_link** | Robot body | Your body |
+
+**Key Insight:**
+- `odom` drifts (wheels slip, errors accumulate) ❌
+- `map` corrects this drift (SLAM/AMCL fixes it) ✅
+- Both together = accurate navigation!
+
+**📚 Deep dive:** [Complete Frames and Transforms Guide](docs/technical/FRAMES_AND_TRANSFORMS_GUIDE.md)
+
+---
+
 ## 🎯 Complete Step-by-Step Navigation Process
 
 ### **Goal: Create a map and use it for autonomous navigation**
@@ -230,12 +304,35 @@ Final/
 
 ## 🧰 Available Launch Files
 
-| Launch File | Description | Use Case |
-|-------------|-------------|----------|
-| `navigation_with_map.launch.py` | **Navigation with pre-saved map** ⭐ | Production use, fastest startup, autonomous navigation |
-| `slam_nav_simulation.launch.py` | SLAM + Navigation simultaneously | Explore unknown environments while navigating |
-| `slam_simulation.launch.py` | SLAM mapping with teleoperation | Create/update maps manually |
-| `simulation.launch.py` | Basic robot in Gazebo | Testing, development, no navigation |
+| Launch File | Description | Frames | Use Case |
+|-------------|-------------|--------|----------|
+| `simulation.launch.py` | Basic robot simulation | odom, base_link | Testing, development, teleoperation |
+| `simulation_with_rviz.launch.py` ⭐ | Simulation + RViz visualization | odom, base_link | Testing with visual feedback |
+| `slam_simulation.launch.py` | SLAM mapping with teleoperation | map, odom, base_link | Create/update maps manually |
+| `slam_nav_simulation.launch.py` | SLAM + Navigation simultaneously | map, odom, base_link | Explore unknown environments |
+| `navigation_with_map.launch.py` | **Navigation with pre-saved map** ⭐ | map, odom, base_link | Production navigation, fastest setup |
+
+### Frame Hierarchy
+
+All launch files maintain proper TF tree structure:
+
+**Basic Simulation:**
+```
+odom
+ └─ base_link
+     ├─ left_wheel_1, right_wheel_1, caster_1
+     └─ lidar_1
+```
+
+**With Navigation/SLAM:**
+```
+map (global reference)
+ └─ odom (continuous tracking)
+     └─ base_link (robot body)
+         └─ sensors
+```
+
+**📚 Learn more:** [Frames and Transforms Guide](docs/technical/FRAMES_AND_TRANSFORMS_GUIDE.md)
 
 ---
 
@@ -314,6 +411,7 @@ ros2 topic hz /scan
 - **[SLAM & Nav2 Guide](docs/guides/SLAM_NAV2_COMPLETE_GUIDE.md)** - SLAM integration
 
 ### 🔧 Technical Documentation
+- **[Frames and Transforms Guide](docs/technical/FRAMES_AND_TRANSFORMS_GUIDE.md)** ⭐ - Complete frame system explained
 - **[System Architecture](docs/technical/SYSTEM_ARCHITECTURE.md)** - System design and TF tree
 - **[Autonomous Navigation Docs](docs/technical/AUTONOMOUS_NAVIGATION_DOCUMENTATION.md)** - Complete technical reference
 - **[Implementation Summary](docs/technical/IMPLEMENTATION_SUMMARY.md)** - Design decisions
@@ -323,7 +421,7 @@ ros2 topic hz /scan
 - **[Error Fixes](docs/troubleshooting/)** - Specific error documentation
 
 ### 📚 Reference
-- **[Launch Files Reference](docs/reference/LAUNCH_FILES_REFERENCE.md)** ⭐ - All 9 launch files explained
+- **[Launch Files Reference](docs/reference/LAUNCH_FILES_REFERENCE.md)** ⭐ - All 5 launch files explained
 - **[Workspace Organization](docs/reference/WORKSPACE_ORGANIZATION.md)** - Project structure
 
 **📋 Full Documentation Index:** [docs/README.md](docs/README.md)

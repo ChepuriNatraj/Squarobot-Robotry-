@@ -68,6 +68,16 @@ def generate_launch_description():
         output='screen'
     )
 
+    # Odometry to TF broadcaster
+    # Converts /odom topic messages into odom->base_link TF transform
+    odom_to_tf = Node(
+        package='squarobot_gazebo',
+        executable='odom_to_tf.py',
+        name='odom_to_tf',
+        parameters=[{'use_sim_time': True}],
+        output='screen'
+    )
+
     # Static transform to fix lidar frame_id
     # Gazebo publishes with frame 'squarobot/base_link/lidar', RViz expects 'lidar_1'
     static_tf_lidar = Node(
@@ -93,6 +103,7 @@ def generate_launch_description():
         gz_sim,
         create_entity,
         bridge,
+        odom_to_tf,
         static_tf_lidar,
         rviz2,
     ])
