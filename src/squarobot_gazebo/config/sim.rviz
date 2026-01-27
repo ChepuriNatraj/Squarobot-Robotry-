@@ -145,6 +145,8 @@ Visualization Manager:
           Value: true
         lidar_1:
           Value: true
+        odom:
+          Value: true
         right_wheel_1:
           Value: true
         squarobot/base_link/lidar:
@@ -165,6 +167,8 @@ Visualization Manager:
               {}
           right_wheel_1:
             {}
+        odom:
+          {}
       Update Interval: 0
       Value: true
     - Alpha: 0.699999988079071
@@ -193,7 +197,7 @@ Visualization Manager:
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: base_link
+    Fixed Frame: odom
     Frame Rate: 30
   Name: root
   Tools:
