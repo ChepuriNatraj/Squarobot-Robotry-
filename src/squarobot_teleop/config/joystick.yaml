@@ -1,0 +1,27 @@
+joy_node:
+  ros__parameters:
+    device_id: 0
+    deadzone: 0.05
+    autorepeat_rate: 20.0
+
+teleop_twist_joy_node:
+  ros__parameters:
+    # Left stick vertical = forward/back, right stick horizontal = turn
+    # (confirmed against this SHANWAN pad: axis 3 is unmapped/noisy, NOT a stick)
+    axis_linear:
+      x: 1
+    axis_angular:
+      yaw: 2
+    scale_linear:
+      x: 0.3
+    scale_linear_turbo:
+      x: 0.6
+    scale_angular:
+      yaw: 1.5
+    scale_angular_turbo:
+      yaw: 3.0
+    # Hold LB to drive, hold RB (in addition) for turbo speed
+    # (confirmed against this SHANWAN pad: LB reports as button 6, RB as button 7)
+    enable_button: 6
+    enable_turbo_button: 7
+    require_enable_button: true
